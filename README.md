@@ -45,6 +45,7 @@ the keyboard.
 - [Troubleshooting](#troubleshooting)
 - [Uninstall](#uninstall)
 - [Limitations](#limitations)
+- [License](#license)
 
 ## How it works
 
@@ -551,3 +552,7 @@ rm -rf ~/.tracon        # paired devices, usage totals, uploads and ant farm run
 - Esc can't be typed into a tab ([why](#how-actions-reach-the-mac)).
 - Only one ant farm run goes at a time.
 - The Mac has to be awake.
+
+## License
+
+Tracon is open source under the [MIT License](LICENSE).
