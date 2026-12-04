@@ -1,0 +1,9 @@
+{
+  "name": "tracon-antfarm",
+  "private": true,
+  "type": "module",
+  "description": "AI personas that try your website in a real browser and report where they got stuck.",
+  "dependencies": {
+    "@playwright/mcp": "0.0.86"
+  }
+}

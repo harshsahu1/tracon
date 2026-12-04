@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Tracon">
+<meta name="theme-color" content="#0A0C0F">
+<link rel="icon" href="icon.svg">
+<link rel="apple-touch-icon" href="icon.png">
+<title>Tracon</title>
+<link rel="stylesheet" href="tracon.css">
+</head>
+<body>
+
+<div class="app" id="app">
+  <header class="bar">
+    <div class="brand">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="16" cy="16" r="7.5" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".5"/><path d="M16 16 26 8.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="21.5" cy="20.5" r="1.9" fill="currentColor"/></svg>
+      <span class="word">TRACON</span>
+    </div>
+    <nav class="counts" id="counts" aria-label="Sessions at a glance"></nav>
+    <span class="sp"></span>
+    <span class="conn" id="conn" title="Connection to your Mac"><i></i><b id="connName">Connecting…</b><small id="connVia"></small></span>
+    <button class="btn primary pill newbtn" type="button" data-a="new" aria-label="New session"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="new-label">New session</span></button>
+    <button class="ibtn" type="button" data-a="all" aria-label="Message several sessions" title="Message several sessions (B)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="1.8"/><path d="M8.6 15.4a4.8 4.8 0 0 1 0-6.8M15.4 8.6a4.8 4.8 0 0 1 0 6.8M5.6 18.4a9 9 0 0 1 0-12.8M18.4 5.6a9 9 0 0 1 0 12.8"/></svg></button>
+    <button class="ibtn" type="button" data-a="scope" id="bScope" aria-pressed="false" aria-label="Radar view" title="Radar view (S)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5" opacity=".6"/><path d="M12 12l6.5-5"/></svg></button>
+    <button class="ibtn" type="button" data-a="usage" id="bUsage" aria-pressed="false" aria-label="Usage: tokens and lines changed" title="Usage (U)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M5 20V11M10 20V5M15 20v-7M20 20V9"/></svg></button>
+    <button class="ibtn" type="button" data-a="farm" id="bFarm" aria-pressed="false" aria-label="Ant farm: AI personas try your site" title="Ant farm (F)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5.2" r="1.9"/><ellipse cx="12" cy="10.6" rx="1.7" ry="2.1"/><ellipse cx="12" cy="17.4" rx="2.7" ry="3.4"/><path d="M11 3.6 9.2 1.8M13 3.6l1.8-1.8M10.4 9.8 6.6 7.6M10.3 10.9 5.8 11.6M10.6 12.2 7.4 15.4M13.6 9.8l3.8-2.2M13.7 10.9l4.5.7M13.4 12.2l3.2 3.2"/></svg></button>
+    <button class="ibtn" type="button" data-a="info" aria-label="How it works, keys and unpairing" title="How it works"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5.5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18.5" cy="12" r="1.6"/></svg></button>
+  </header>
+
+  <main class="deck">
+    <section class="list" id="rack" aria-label="Sessions"></section>
+    <section class="scopewrap" id="scopewrap" aria-label="Radar" hidden>
+      <canvas id="scope"></canvas>
+      <p class="scope-note">The closer to the center, the sooner it needs you. Tap a target to open it.</p>
+      <div class="scope-key">
+        <div class="k"><span><i class="sy hold"></i>Needs you</span><span><i class="sy land"></i>Ready for review</span><span><i class="sy enr"></i>Working</span><span><i class="sy park"></i>Idle</span></div>
+        <div class="g" id="scopeGround"></div>
+      </div>
+    </section>
+    <section class="usage" id="usagewrap" aria-label="Usage" hidden>
+      <div class="u-bar">
+        <div class="seg" id="uRange" role="group" aria-label="Time range"></div>
+        <span class="u-live" id="uLive" aria-live="polite"></span>
+      </div>
+      <div class="u-body" id="uBody"></div>
+    </section>
+    <section class="farm" id="farmwrap" aria-label="Ant farm" hidden>
+      <div class="f-body" id="fBody"></div>
+    </section>
+    <aside class="pane" id="pane" aria-label="Selected session">
+      <div class="p-dyn" id="pdyn"></div>
+      <form class="composer" id="compose" autocomplete="off">
+        <div class="qchips" id="qchips">
+          <button type="button" data-a="q" data-q="continue">Continue</button>
+          <button type="button" data-a="q" data-q="Run the tests">Run the tests</button>
+          <button type="button" data-a="q" data-q="Commit this with a clear message">Commit this</button>
+          <button type="button" data-a="q" data-q="Explain the change in three lines">Explain the change</button>
+          <button type="button" data-a="q" data-q="Stop and summarize where you are">Stop and summarize</button>
+        </div>
+        <div class="tray" id="tray" aria-label="Images to send" hidden></div>
+        <div class="crow" id="crow">
+          <button type="button" class="ibtn lg" id="addImg" data-a="addimg" aria-label="Add images" title="Add photos, screenshots or image files (I)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M21 15.5l-5-5L6.5 20"/></svg></button>
+          <input type="file" id="file" class="vh" accept="image/*" multiple tabindex="-1" aria-hidden="true">
+          <label class="vh" for="msg">Message</label>
+          <textarea id="msg" rows="1" placeholder="Message…" enterkeyhint="send"></textarea>
+          <button type="button" class="ibtn lg" id="ptt" aria-label="Dictate" title="Dictate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></button>
+          <button type="submit" class="send" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+        </div>
+        <div class="locked" id="locked" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span id="lockText"></span></div>
+      </form>
+    </aside>
+  </main>
+</div>
+
+<div class="pscrim" id="pscrim" hidden></div>
+<div class="scrim" id="scrim" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <header><h2 id="sheetTitle">How it works</h2><button class="ibtn" type="button" id="sheetX" data-a="x" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+    <div class="sheet-body" id="sheetBody"></div>
+  </div>
+</div>
+<div class="drop" id="drop" hidden>Drop images to send them to <b id="dropTo">&nbsp;this session</b></div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<div class="u-tip" id="uTip" role="tooltip" hidden></div>
+
+<script src="live.js"></script>
+<script src="md.js"></script>
+<script src="scope.js"></script>
+<script src="ui.js"></script>
+<script src="images.js"></script>
+<script src="usage.js"></script>
+<script src="farm.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
